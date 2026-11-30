@@ -83,7 +83,12 @@ namespace ClinicSystem.Controllers
             {
                 return LocalRedirect(returnUrl);
             }
-
+            
+            if (account.Role == Roles.Admin)
+            {
+                return RedirectToAction("Dashboard", "Admin");
+            }
+            
             return RedirectToAction("Index", "Appointments");
         }
 
