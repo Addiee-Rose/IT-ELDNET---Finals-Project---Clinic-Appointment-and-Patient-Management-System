@@ -9,7 +9,7 @@ namespace ClinicSystem.Controllers
 {
     // Consultation Records (CON-1 to CON-4). These are sensitive, so every action checks
     // WHO is asking:  Doctor = their own,  Patient = their own (read-only),  Staff = all (read-only).
-    [Authorize]
+    [Authorize(Roles = Roles.Staff + "," + Roles.Doctor + "," + Roles.Patient)]
     public class ConsultationRecordsController : ClinicControllerBase
     {
         public ConsultationRecordsController(ClinicDbContext context) : base(context)
