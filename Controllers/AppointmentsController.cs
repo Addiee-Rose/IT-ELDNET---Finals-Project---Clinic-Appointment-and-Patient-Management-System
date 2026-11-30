@@ -12,7 +12,7 @@ namespace ClinicSystem.Controllers
     //   Patient: requests appointments and sees their own.
     //   Staff:   sees all, approves, reschedules, and cancels.
     //   Doctor:  sees their own.
-    [Authorize]
+    [Authorize(Roles = Roles.Staff + "," + Roles.Doctor + "," + Roles.Patient)]
     public class AppointmentsController : ClinicControllerBase
     {
         public AppointmentsController(ClinicDbContext context) : base(context)
