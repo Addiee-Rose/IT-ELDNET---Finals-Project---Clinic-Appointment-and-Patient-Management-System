@@ -55,3 +55,6 @@ INSERT INTO ConsultationRecords (RecordId, AppointmentId, ConsultationDate, Diag
   (2, 2, '2026-11-04', 'Contact dermatitis', 'Avoid the suspected soap. Apply prescribed topical cream twice daily for one week.'),
   (3, 3, '2026-11-05', 'Healthy child, growth on track', 'Continue balanced diet. Next check-up in six months.'),
   (4, 4, '2026-11-06', 'Hypertension, controlled', 'Continue current medication. Reduce salt intake. Monitor blood pressure at home.');
+
+INSERT INTO Users (UserId, Email, PasswordHash, Role) VALUES
+  (12, 'admin@clinic.test', 'AQAAAAIAAYagAAAAEBAdnKIXY+NWQbovcWNcml8ptV5AkS5yETccU6AXdXuo48cenULvUEkNRTzeBYf3dA==', 'Admin');
