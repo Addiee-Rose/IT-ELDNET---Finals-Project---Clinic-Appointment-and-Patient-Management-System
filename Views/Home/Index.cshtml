@@ -10,7 +10,14 @@
     @if (User.Identity != null && User.Identity.IsAuthenticated)
     {
         <p>You are logged in as <strong>@User.Identity.Name</strong>.</p>
-        <a class="btn btn-primary" asp-controller="Appointments" asp-action="Index">Go to Appointments</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-primary" asp-controller="Admin" asp-action="Dashboard">Go to Dashboard</a>
+        }
+        else
+        {
+            <a class="btn btn-primary" asp-controller="Appointments" asp-action="Index">Go to Appointments</a>
+        }
     }
     else
     {
