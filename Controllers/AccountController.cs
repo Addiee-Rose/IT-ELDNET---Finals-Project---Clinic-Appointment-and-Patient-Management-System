@@ -29,6 +29,10 @@ namespace ClinicSystem.Controllers
         {
             if (User.Identity != null && User.Identity.IsAuthenticated)
             {
+                if (User.IsInRole(Roles.Admin))
+                {
+                    return RedirectToAction("Dashboard", "Admin");
+                }
                 return RedirectToAction("Index", "Appointments");
             }
 
